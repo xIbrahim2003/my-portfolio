@@ -205,3 +205,35 @@ main{position:relative;z-index:1}
 .tl__org{margin-top:4px;color:#c7d2e6}
 .tl ul{margin:14px 0 0;padding-left:18px;font-size:14px;line-height:1.7}
 .tl li::marker{color:#60a5fa}
+
+/* ============ Compétences par catégories ============ */
+.sk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.sk{padding:26px}
+.sk--2{grid-column:span 2}.sk--3{grid-column:1/-1}
+.sk__head{display:flex;align-items:center;gap:16px}
+.sk__head .skill__icon{width:48px;height:48px;border-radius:14px;flex:none}
+.sk__head .skill__icon img{width:28px;height:28px}
+.sk h3{font-size:18px;font-weight:600;color:#fff}
+.sk:hover .skill__icon{transform:translateY(-3px) rotate(-8deg) scale(1.1);box-shadow:0 12px 28px -6px rgba(96,165,250,.8)}
+.chips{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:9px;position:relative;z-index:2}
+.sc{display:inline-flex;align-items:center;gap:8px;font:400 13px var(--mono);padding:8px 14px;border-radius:99px;border:1px solid rgba(96,165,250,.28);background:rgba(96,165,250,.07);color:#dbe7ff;cursor:default;transition:transform .3s var(--ease),border-color .25s,background .25s,box-shadow .3s,color .25s}
+.sc img{width:18px;height:18px;padding:2px;border-radius:5px;background:#e6eeff;object-fit:contain}
+.sc:hover{transform:translateY(-3px);border-color:#22d3ee;background:rgba(34,211,238,.12);color:#fff;box-shadow:0 8px 22px -8px rgba(34,211,238,.8)}
+@media (max-width:900px){.sk-grid{grid-template-columns:repeat(2,1fr)}.sk--3{grid-column:span 2}}
+@media (max-width:600px){.sk-grid{grid-template-columns:1fr}.sk--2,.sk--3{grid-column:auto}}
+
+/* ============ Compétences : onglets + panneau ============ */
+.sk-panel{padding:40px;border-color:rgba(96,165,250,.45);box-shadow:0 0 70px -24px rgba(37,99,235,.6);min-height:250px}
+.sk-panel:hover{transform:none;box-shadow:0 0 90px -20px rgba(37,99,235,.8)}
+.sk-panel__body{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1.7fr;gap:48px;align-items:start}
+.sk-panel__intro{animation:rise .6s var(--ease) backwards}
+.sk-panel__intro h3{font-size:26px}
+.sk-panel__intro p{margin-top:18px;line-height:1.75}
+.sk-panel .sk__head .skill__icon{width:56px;height:56px}
+.sk-panel .sk__head .skill__icon img{width:32px;height:32px}
+.chips--lg{margin:0;gap:12px;align-content:flex-start}
+.chips--lg .sc{font-size:15px;padding:10px 18px;animation:chipIn .5s var(--ease) calc(var(--i)*45ms) backwards}
+.chips--lg .sc img{width:20px;height:20px}
+@keyframes chipIn{from{opacity:0;transform:translateY(14px) scale(.92)}}
+@media (max-width:900px){.sk-panel{padding:28px 22px}.sk-panel__body{grid-template-columns:1fr;gap:28px}}
+.sk-panel h3{color:#fff;font-weight:600}
