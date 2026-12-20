@@ -16,20 +16,23 @@ import { Reveal } from "./Reveal";
 import { spotlight } from "../hooks/useReveal";
 
 const skills = [
-    { name: "C++", tag: "Langage", icon: cppicon },
+    { name: "CyberSécurité", tag: "Pentest · OWASP ZAP · Metasploit", icon: cybersecurityicon },
+    { name: "SIEM", tag: "Splunk · Elastic", glyph: "SIEM" },
+    { name: "Analyse de vulnérabilités", tag: "Nessus · Nmap · MITRE ATT&CK", glyph: "CVE" },
+    { name: "GRC & cyberrisques", tag: "EBIOS RM · ANSSI · CVSS", glyph: "GRC" },
+    { name: "Forensic", tag: "Autopsy · FTK Imager · Volatility", icon: forensic },
+    { name: "Réseau d'ordinateurs", tag: "TCP/IP · VLAN · Wireshark", icon: reseauicon },
+    { name: "Cloud", tag: "Azure · AWS · CI/CD", icon: cloud },
+    { name: "Docker", tag: "Conteneurs · Kubernetes", icon: docker },
     { name: "Python", tag: "Langage", icon: pythonicon },
-    { name: "Cloud", tag: "Infrastructure", icon: cloud },
-    { name: "Forensic", tag: "Sécurité", icon: forensic },
-    { name: "CyberSécurité", tag: "Sécurité", icon: cybersecurityicon },
-    { name: "Machine Learning", tag: "Data & IA", icon: mlicon },
-    { name: "Docker", tag: "DevOps", icon: docker },
+    { name: "C++", tag: "Langage", icon: cppicon },
+    { name: "Machine Learning", tag: "Classification · Prévision", icon: mlicon },
     { name: "SQL", tag: "Données", icon: sqlicon },
-    { name: "Réseau d'ordinateurs", tag: "Réseau", icon: reseauicon },
+    { name: "JavaScript", tag: "Web", icon: jsicon },
     { name: "ReactJs", tag: "Web", icon: reacticon },
     { name: "Kotlin", tag: "Mobile", icon: kotlinicon },
     { name: "Html", tag: "Web", icon: htmlicon },
     { name: "Css", tag: "Web", icon: cssicon },
-    { name: "JavaScript", tag: "Web", icon: jsicon },
 ];
 
 export const Skills = () => (
@@ -43,7 +46,7 @@ export const Skills = () => (
             <div className="skills">
                 {skills.map((s, i) => (
                     <Reveal key={s.name} delay={(i % 4) * 70} className="card skill" onMouseMove={spotlight}>
-                        <span className="skill__icon"><img src={s.icon} alt="" /></span>
+                        <span className="skill__icon">{s.icon ? <img src={s.icon} alt="" /> : <b>{s.glyph}</b>}</span>
                         <h3>{s.name}</h3>
                         <small>{s.tag}</small>
                     </Reveal>

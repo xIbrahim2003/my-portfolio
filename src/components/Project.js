@@ -4,9 +4,9 @@ import { ProjectCard } from "./ProjectCard";
 import { Reveal } from "./Reveal";
 
 const tabs = [
+    { key: "cyber", label: "CyberSécurité", tag: "CYBER", items: projects3 },
     { key: "dev", label: "Développement", tag: "DEV", items: projects },
     { key: "data", label: "Science des données / IA", tag: "DATA · IA", items: projects2 },
-    { key: "cyber", label: "CyberSécurité", tag: "CYBER", items: projects3 },
 ];
 
 /* Les liens sont stockés en HTML dans les données : on en extrait l'adresse et le libellé. */
@@ -18,7 +18,7 @@ const parseLink = (html) => {
 };
 
 export const Projects = () => {
-    const [tab, setTab] = useState("dev");
+    const [tab, setTab] = useState("cyber");
     const [selected, setSelected] = useState(null);
     const current = tabs.find((t) => t.key === tab);
 
@@ -59,9 +59,9 @@ export const Projects = () => {
 
             {selected && (
                 <div className="modal" onClick={() => setSelected(null)}>
-                    <div className="modal__box" role="dialog" aria-modal="true" aria-label={selected.title} onClick={(e) => e.stopPropagation()}>
+                    <div className={`modal__box ${selected.imgUrl ? "" : "modal__box--noimg"}`} role="dialog" aria-modal="true" aria-label={selected.title} onClick={(e) => e.stopPropagation()}>
                         <button className="modal__close" aria-label="Fermer" onClick={() => setSelected(null)}>×</button>
-                        <img src={selected.imgUrl} alt="" />
+                        {selected.imgUrl && <img src={selected.imgUrl} alt="" />}
                         <div className="modal__body">
                             <span className="kicker">{selected.tag}</span>
                             <h3>{selected.title}</h3>

@@ -3,7 +3,7 @@ import { spotlight } from "../hooks/useReveal";
 export const ProjectCard = ({ title, description, imgUrl, tag, index, onOpen }) => (
     <button type="button" className="card proj" style={{ "--i": index }} onMouseMove={spotlight} onClick={onOpen}>
         <span className="proj__img">
-            <img src={imgUrl} alt="" loading="lazy" />
+            {imgUrl ? <img src={imgUrl} alt="" loading="lazy" /> : <span className="proj__ph" aria-hidden="true">&lt;/&gt;</span>}
             <span className="proj__tag">{tag}</span>
         </span>
         <span className="proj__body">

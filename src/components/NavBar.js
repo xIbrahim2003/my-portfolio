@@ -4,6 +4,7 @@ import navIcon1 from "../assets/img/nav-icon1.svg";
 const links = [
     { id: "home", label: "Accueil" },
     { id: "skills", label: "Compétences" },
+    { id: "experience", label: "Parcours" },
     { id: "projects", label: "Projets" },
 ];
 

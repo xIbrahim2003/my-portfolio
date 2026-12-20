@@ -30,12 +30,12 @@ export const Banner = () => {
                         <span className="grad">Diakité</span>
                     </h1>
                     <p>
-                        Étudiant à la maîtrise en génie informatique à Polytechnique Montréal.
-                        Je construis des logiciels, des systèmes cloud et des défenses sécurisées.
+                        Finissant à la maîtrise en génie informatique, option cybersécurité, à Polytechnique Montréal.
+                        J'analyse les vulnérabilités, je détecte les menaces et je sécurise les systèmes, du réseau au cloud.
                     </p>
                     <div className="hero__cta">
                         <a href="#projects" className="btn btn--primary">Voir mes projets</a>
-                        <a href="#connect" className="btn btn--ghost">Me contacter <span className="arrow">→</span></a>
+                        <a href="/Ibrahim_Diakite_CV.pdf" download className="btn btn--ghost">Télécharger mon CV <span className="arrow arrow--down">↓</span></a>
                     </div>
                 </div>
 
@@ -45,12 +45,12 @@ export const Banner = () => {
                         <p style={{ "--i": 0 }}><b>$</b> whoami</p>
                         <p style={{ "--i": 1 }} className="t-white">ibrahim.diakite</p>
                         <p style={{ "--i": 2 }}><b>$</b> stack --list</p>
-                        <p style={{ "--i": 3 }} className="t-violet">C++ · Python · Cloud · Sécurité</p>
+                        <p style={{ "--i": 3 }} className="t-violet">SIEM · Pentest · GRC · Cloud</p>
                         <p style={{ "--i": 4 }}><b>$</b> status</p>
                         <p style={{ "--i": 5 }} className="t-green">● ouvert aux opportunités<span className="caret" /></p>
                     </div>
-                    <div className="float float--a">Cloud · Kubernetes</div>
-                    <div className="float float--b">Cybersécurité</div>
+                    <div className="float float--a">SOC · Réponse aux incidents</div>
+                    <div className="float float--b">Audit · GRC · Sécurité cloud</div>
                 </div>
             </div>
         </section>

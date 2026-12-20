@@ -13,6 +13,9 @@ import projImg13 from "../assets/img/data_sci_accident.jpg";
 import projImg14 from "../assets/img/Prediction_bg.png";
 import projImginfo from "../assets/img/infographie.png";
 import projImgtextmining from "../assets/img/textmining.png";
+import projHoneypot from "../assets/img/honeypot.png";
+import projOwasp from "../assets/img/audit_owasp.png";
+import projEbios from "../assets/img/ebios.png";
 import audit from "../assets/img/audit.png";
 
 export const projects = [
@@ -97,6 +100,21 @@ export const projects2 = [
 ];
 export const projects3 = [
     {
+        title: "Détection et analyse des cyberattaques avec un Honeypot",
+        description: "Déploiement d'un honeypot Cowrie (SSH/Telnet) sous Linux et automatisation de scénarios d'attaque avec Python, Kali Linux et Nmap. Analyse du trafic réseau avec tcpdump et PCAP, analyse et corrélation des journaux, évaluation expérimentale de la détection d'intrusion, puis analyse statistique et visualisation des résultats. (Aoû. – déc. 2026, Polytechnique Montréal)",
+        imgUrl: projHoneypot,
+    },
+    {
+        title: "Audit de sécurité applicative et tests d'intrusion",
+        description: "Audit de sécurité applicative couvrant les 10 catégories de l'OWASP Top 10, avec tests d'intrusion web, identification et exploitation des vulnérabilités, et évaluation de la criticité selon le CVSS v3.0. Analyse des risques, priorisation des remédiations et rédaction d'un rapport d'audit. (Nov. 2026, Polytechnique Montréal)",
+        imgUrl: projOwasp,
+    },
+    {
+        title: "Analyse et gestion des cyberrisques (EBIOS RM)",
+        description: "Analyse des cyberrisques selon la méthode EBIOS Risk Manager de l'ANSSI : valeurs métier, biens supports et événements redoutés, analyse des menaces et des parties prenantes, scénarios stratégiques et opérationnels, évaluation et cartographie des risques, puis plan de traitement. (Aoû. – déc. 2025, Polytechnique Montréal)",
+        imgUrl: projEbios,
+    },
+    {
         title: "Rapport d'audit de sécurité",
         description: "Réalisation d'un scannage de vulnérabilités sur un site web en utilisant ZAP OWASP et Nessus pour identifier diverses failles de sécurité puis rédaction d'un rapport d'audit de sécurité , détaillant les vulnérabilités détectées et proposant des recommandations pour améliorer la sécurité de l'application.",
         videoLink: "<a href='https://drive.google.com/file/d/1EyMre5WMWsuQX3gzXxPS6MxaYnIDIV4H/view?usp=sharing'>Voir le rapport</a>",
@@ -113,6 +131,10 @@ export const projects3 = [
         description: "Conception et sécurisation d’une infrastructure AWS à l’aide de l’Infrastructure as Code (IaC). Le projet inclut le déploiement automatisé d’un VPC, d’instances EC2 et de buckets S3 sécurisés, l’activation des logs (VPC Flow Logs, CloudTrail), la mise en place de rôles IAM et d’alarmes CloudWatch, ainsi que l’analyse des vulnérabilités du code IaC avec Trivy.",
         //videoLink: "<a href='https://drive.google.com/file/d/1InWSol0pmVJQmNrIP8l2nCDyWp1qCdZN/view?usp=sharing'>Lien vers le travail</a>",
         imgUrl: projImg9,
+    },
+    {
+        title: "Logiciel de priorisation des vulnérabilités",
+        description: "Analyse de rapports Nessus (CSV) pour classer les vulnérabilités selon la probabilité de perte d'actifs. Génération de graphiques temporels de l'évolution des menaces, implémentation d'algorithmes de prévision et de classification des risques, et génération automatisée de rapports de sécurité.",
     },
 
 ];
