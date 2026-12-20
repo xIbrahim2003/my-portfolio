@@ -1,60 +1,58 @@
-import {useState,useEffect} from "react"; // pour l'animation
-import {Container,Row,Col} from "react-bootstrap";
-import {ArrowRightCircle} from "react-bootstrap-icons";
-import 'animate.css';
-import TrackVisibility from 'react-on-screen';
-const toRotate = [" Ibrahim Diakité "];
-const period = 2000;
-export const Banner=() =>{
-    const [loopNum,setLoopNum]=useState(0);
-    const [isDeleting,setIsDeleting]=useState(false);
-    const[text,setText]=useState('');
-    const [delta,setDelta]=useState(300-Math.random()*100);
+import { useRef } from "react";
 
-    useEffect(() => {
-        const tick = () => {
-            let i = loopNum % toRotate.length;
-            let fullText = toRotate[i];
-            let updatedText = isDeleting ? fullText.substring(0, text.length - 1) : fullText.substring(0, text.length + 1);
-            setText(updatedText);
-            if (isDeleting) {
-                setDelta(prevDelta => prevDelta / 2);
-            }
-            if (!isDeleting && updatedText === fullText) {
-                setIsDeleting(true);
-                setDelta(period);
-            } else if (isDeleting && updatedText === '') {
-                setIsDeleting(false);
-                setLoopNum(prev => prev + 1);
-                setDelta(500);
-            }
-        };
+export const Banner = () => {
+    const term = useRef(null);
 
-        const ticker = setInterval(tick, delta);
-        return () => clearInterval(ticker);
-    }, [text, delta, isDeleting, loopNum]);
-return(
-   <section className={"banner"} id={"home"}>
-        <Container>
-            <Row className="align-items-center">
-                <Col xs={12} md={6} xl={7}>
-                    <TrackVisibility>
-                        {({isVisible})=>
-                    <div className={isVisible ? "animate__animated animate__fadeIn":""}>
-                   <span className={"tagline"}>Bienvenue dans mon portfolio</span>
-                    <h1>Je m'appelle<br />
-                        <span className={"wrap"}>{text}</span>
-                        <p>Etudiant en Maîtrise en génie informatique à l'école Polytechnique de Montréal.</p>
-                        <a href="#connect" className={"connect"}>Me contacter<ArrowRightCircle size={25}/></a>
+    /* Inclinaison 3D du terminal qui suit la souris */
+    const onMove = (e) => {
+        const el = term.current;
+        if (!el) return;
+        const r = el.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        el.style.setProperty("--ry", `${-14 + x * 16}deg`);
+        el.style.setProperty("--rx", `${6 - y * 14}deg`);
+    };
+    const onLeave = () => {
+        const el = term.current;
+        if (!el) return;
+        el.style.setProperty("--ry", "-14deg");
+        el.style.setProperty("--rx", "6deg");
+    };
+
+    return (
+        <section className="hero" id="home">
+            <div className="wrap hero__grid">
+                <div className="hero__text">
+                    <span className="chip chip--live"><i /> Bienvenue dans mon portfolio</span>
+                    <h1>
+                        <span>Ibrahim</span>
+                        <span className="grad">Diakité</span>
                     </h1>
-                    </div>}
-                    </TrackVisibility>
-                </Col>
-                <Col xs={12} md={6} xl={5}>
-                    {/*<img src={headerImg} alt={"Header img"}/>*/}
-                </Col>
-            </Row>
-        </Container>
-   </section>
-)
-}
+                    <p>
+                        Étudiant à la maîtrise en génie informatique à Polytechnique Montréal.
+                        Je construis des logiciels, des systèmes cloud et des défenses sécurisées.
+                    </p>
+                    <div className="hero__cta">
+                        <a href="#projects" className="btn btn--primary">Voir mes projets</a>
+                        <a href="#connect" className="btn btn--ghost">Me contacter <span className="arrow">→</span></a>
+                    </div>
+                </div>
+
+                <div className="hero__visual" onMouseMove={onMove} onMouseLeave={onLeave}>
+                    <div className="term" ref={term} aria-hidden="true">
+                        <div className="term__dots"><i /><i /><i /></div>
+                        <p style={{ "--i": 0 }}><b>$</b> whoami</p>
+                        <p style={{ "--i": 1 }} className="t-white">ibrahim.diakite</p>
+                        <p style={{ "--i": 2 }}><b>$</b> stack --list</p>
+                        <p style={{ "--i": 3 }} className="t-violet">C++ · Python · Cloud · Sécurité</p>
+                        <p style={{ "--i": 4 }}><b>$</b> status</p>
+                        <p style={{ "--i": 5 }} className="t-green">● ouvert aux opportunités<span className="caret" /></p>
+                    </div>
+                    <div className="float float--a">Cloud · Kubernetes</div>
+                    <div className="float float--b">Cybersécurité</div>
+                </div>
+            </div>
+        </section>
+    );
+};
