@@ -16,9 +16,15 @@ import projImgtextmining from "../assets/img/textmining.png";
 import projHoneypot from "../assets/img/honeypot.png";
 import projOwasp from "../assets/img/audit_owasp.png";
 import projEbios from "../assets/img/ebios.png";
+import projImba from "../assets/img/imba_game.png";
 import audit from "../assets/img/audit.png";
 
 export const projects = [
+    {
+        title: "Anime Pixel Battle",
+        description: "Anime Pixel Battle est un jeu de combat d'anime en 2D, en pixel art, développé sur Roblox Studio et jouable en ligne. Il propose 5 personnages jouables avec un écran de sélection, un mode PvP pour affronter un autre joueur du serveur, et un mode Dummy d'entraînement libre avec riposte réglable.",
+        imgUrl: projImba,
+    },
     {
         title: "Application client-serveur",
         description: "Développement d'une application client-serveur permettant d'envoyer,de recevoir et de sauvegarder des ressources dans un serveur. Un protocole simplifié inspiré de HTTP a été implémenté sur TCP permettant la gestion des ressources",
