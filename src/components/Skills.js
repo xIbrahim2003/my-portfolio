@@ -32,7 +32,7 @@ const groups = [
     ] },
     { title: "Programmation", icon: cppicon, desc: "Développement logiciel et web, du C++ système au front-end React.", chips: [
         { n: "Python", i: pythonicon }, { n: "C++", i: cppicon }, { n: "C#" }, { n: "SQL", i: sqlicon }, { n: "JavaScript", i: jsicon },
-        { n: "ReactJs", i: reacticon }, { n: "Kotlin", i: kotlinicon }, { n: "Html", i: htmlicon }, { n: "Css", i: cssicon },
+        { n: "ReactJs", i: reacticon }, { n: "Kotlin", i: kotlinicon }, { n: "Html", i: htmlicon }, { n: "Css", i: cssicon }, { n: "Roblox Studio" },
     ] },
 ];
 
